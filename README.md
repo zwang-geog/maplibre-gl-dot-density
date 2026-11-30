@@ -17,6 +17,9 @@ The layer does not take GeoJSON at runtime. It reads **polygon vector tiles** wh
 - **MBTiles**, then a tile server such as [Martin](https://maplibre.org/martin/quick-start/), which gives you an **XYZ** URL (`…/{z}/{x}/{y}`).
 - **PMTiles**, uploaded to S3 (or anything that speaks HTTP range requests) so the client can fetch bytes **without** a tile server.
 
+> [!TIP]
+> An alternative to this package is to sample points **offline** (GeoPandas `sample_points`, ArcGIS Pro Create Random Points), write them to a **point** vector tile source, and paint them with MapLibre’s built-in **circle** style layer. For which approach makes the smaller tileset, see [polygon vs point tiles](https://medium.com/@zifanw9/adding-a-dot-density-layer-on-a-mapbox-or-maplibre-map-polygon-vs-point-tiles-b4cda3b57897). Scripts that join ACS to TIGER, sample points, count vertices in an MBTiles pyramid, and plot the k* lookup are in [`pipeline/polygon-vs-point-mbtiles-comparison-study`](pipeline/polygon-vs-point-mbtiles-comparison-study).
+
 ## Install
 
 ```bash
